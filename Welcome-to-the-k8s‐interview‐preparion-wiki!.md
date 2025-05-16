@@ -1,0 +1,29 @@
+
+<h1 data-pm-slice="1 1 []"><span>📘 Kubernetes Interview Questions &amp; Answers (3+ Years Experience)</span></h1><blockquote><p><span>A complete, production-grade Kubernetes interview guide for DevOps, SRE, and Platform Engineers. Tailored for professionals with 3+ years of experience, each question includes polished explanations, best practices, and diagrams—ready for GitHub Wiki documentation or blog publishing.</span></p></blockquote><div><hr></div><h2><span>🧠 1. What are the key differences between a Deployment and a StatefulSet?</span></h2>
+Feature | Deployment | StatefulSet
+-- | -- | --
+Use Case | Stateless applications | Stateful workloads like databases
+Pod Identity | Ephemeral, interchangeable | Stable, persistent identity (pod-0)
+Storage | Shared or ephemeral volumes | Dedicated PersistentVolumes per pod
+Pod Management | Rolling update in any order | Ordered and graceful pod lifecycle
+
+<p><span>📌 Consider Loki or Elastic Cloud for managed options.</span></p><div><hr></div><h2><span>🛑 22. Kubernetes anti-patterns?</span></h2><ul data-spread="false"><li><p><span>No readiness/liveness probes</span></p></li><li><p><span>Missing resource limits/requests</span></p></li><li><p><span>Using </span><code><span>latest</span></code><span> tag</span></p></li><li><p><span>Secrets in plain text env vars</span></p></li><li><p><span>Running all workloads in </span><code><span>default</span></code><span> namespace</span></p></li></ul><div><hr></div><h2><span>🩺 23. gRPC health checks?</span></h2><ul data-spread="false"><li><p><span>Kubernetes (v1.23+) supports native </span><code><span>grpc:</span></code><span> probe:</span></p></li></ul><pre><code><span>readinessProbe:
+  grpc:
+    port: 50051</span></code></pre><p><span>📌 For older versions, expose </span><code><span>/healthz</span></code><span> over HTTP.</span></p><div><hr></div><h2><span>🚥 24. Canary releases in Kubernetes?</span></h2><ul data-spread="false"><li><p><span>Use tools like </span><span><strong>Argo Rollouts</strong></span><span> or </span><span><strong>Istio</strong></span><span>:</span></p><ul data-spread="false"><li><p><span>Split traffic by percentage</span></p></li><li><p><span>Automate promotion based on metrics</span></p></li></ul></li></ul><p><span>📌 Combine with Prometheus/Grafana for validation.</span></p><div><hr></div><h2><span>📸 25. CSI Volume Snapshots?</span></h2><ul data-spread="false"><li><p><span>Enable snapshot support in StorageClass.</span></p></li><li><p><span>Use:</span></p></li></ul><pre><code><span>apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot</span></code></pre><p><span>📌 Useful for backups and DR.</span></p><div><hr></div><h2><span>🔁 26. Rolling back a failed deployment?</span></h2><ul data-spread="false"><li><p><span>Trigger rollback:</span></p></li></ul><pre><code><span>kubectl rollout undo deployment myapp</span></code></pre><p><span>📌 Kubernetes maintains deployment revisions automatically.</span></p><div><hr></div><h2><span>🔒 27. Secure pods using NetworkPolicies?</span></h2><pre><code><span>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+spec:
+  podSelector:
+    matchLabels:
+      app: myapp
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          role: frontend</span></code></pre><p><span>📌 Requires CNI support (e.g., Calico, Cilium).</span></p><div><hr></div><h2><span>⚠️ 28. Common Helm chart issues?</span></h2><ul data-spread="false"><li><p><span>Templating errors (</span><code><span>if</span></code><span>, </span><code><span>with</span></code><span>)</span></p></li><li><p><span>Bad indentation (YAML sensitive)</span></p></li><li><p><span>Missing default </span><code><span>values.yaml</span></code></p></li></ul><p><span>✅ Debug with </span><code><span>helm template</span></code><span> and </span><code><span>helm lint</span></code><span>.</span></p><div><hr></div><h2><span>📜 29. Logs from completed Jobs?</span></h2><ul data-spread="false"><li><p><span>Check logs with:</span></p></li></ul><pre><code><span>kubectl logs &lt;pod-name&gt;</span></code></pre><ul data-spread="false"><li><p><span>If pod is deleted, use centralized logging (EFK, Loki).</span></p></li></ul><p><span>📌 Consider saving logs to PVC or object storage.</span></p><div><hr></div><h2><span>📁 30. Enable audit logging for compliance?</span></h2><ul data-spread="false"><li><p><span>Configure API server:</span></p></li></ul><pre><code><span>--audit-log-path=/var/log/kube-audit.log \
+--audit-policy-file=/etc/kubernetes/audit-policy.yaml</span></code></pre><ul data-spread="false"><li><p><span>Define rules to capture </span><code><span>create</span></code><span>, </span><code><span>delete</span></code><span>, </span><code><span>update</span></code><span>, </span><code><span>get</span></code><span> events.</span></p></li></ul><p><span>📌 Forward to SIEM for monitoring and compliance.</span></p><div><hr></div><h2><span>📊 Sample Diagram: Multi-Tenant Architecture</span></h2><pre><code><span>[Namespace A]   [Namespace B]   [Namespace C]
+   |                |               |
+[Pods]          [Pods]         [Pods]
+   |                |               |
+[NetPolicy]     [Quota]       [RBAC Rules]</span></code></pre><h2><span>🔚 Final Words</span></h2><p><span>Mastering Kubernetes requires both </span><span><strong>depth and discipline</strong></span><span>. These 30 questions serve as a structured prep guide for real-world interviews, DevOps certifications, and production readiness.</span></p><div><hr></div><p><span>📝 </span><span><strong>Next Step</strong></span><span>: Clone this wiki and customize it for your team’s Kubernetes playbook!</span></p><p><span>✍️ Authored by: </span><code><span>vinoji2005</span></code><span>
+🔗 Blog &amp; DevOps content: </span><span><a disabled="true">medium.com/@vinoji2005</a></span></p>
