@@ -1,4 +1,4 @@
-# 🚀 Kubernetes Senior-Level Interview Questions & Answers (5+ Years Experience)
+# 🚀 Kubernetes Senior-Level Interview Questions & Answers 
 
 > A complete, real-world interview guide for experienced SREs, DevOps Engineers, and Cloud Architects. Covering advanced Kubernetes security, scalability, GitOps, observability, and hybrid-cloud patterns. Use this as part of your GitHub Wiki documentation or candidate preparation.
 
