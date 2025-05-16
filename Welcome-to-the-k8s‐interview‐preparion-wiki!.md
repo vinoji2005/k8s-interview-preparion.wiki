@@ -1,5 +1,5 @@
 
-<h1 data-pm-slice="1 1 []"><span>📘 Kubernetes Interview Questions &amp; Answers (3+ Years Experience)</span></h1><blockquote><p><span>A complete, production-grade Kubernetes interview guide for DevOps, SRE, and Platform Engineers. Tailored for professionals with 3+ years of experience, each question includes polished explanations, best practices, and diagrams—ready for GitHub Wiki documentation or blog publishing.</span></p></blockquote><div><hr></div><h2><span>🧠 1. What are the key differences between a Deployment and a StatefulSet?</span></h2>
+<h1 data-pm-slice="1 1 []"><span>📘 Kubernetes Interview Questions &amp; Answers (Junior Experience)</span></h1><blockquote><p><span>A complete, production-grade Kubernetes interview guide for DevOps, SRE, and Platform Engineers. Tailored for professionals with 3+ years of experience, each question includes polished explanations, best practices, and diagrams—ready for GitHub Wiki documentation or blog publishing.</span></p></blockquote><div><hr></div><h2><span>🧠 1. What are the key differences between a Deployment and a StatefulSet?</span></h2>
 Feature | Deployment | StatefulSet
 -- | -- | --
 Use Case | Stateless applications | Stateful workloads like databases
